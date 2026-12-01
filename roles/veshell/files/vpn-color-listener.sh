@@ -13,7 +13,8 @@ VPN="0xFF003380"
 last_state="unknown"
 
 while true; do
-    if [ -f /tmp/vpn_active ]; then
+    ssid=$(nmcli -t -f active,ssid dev wifi | grep -E '^yes' | cut -d: -f2)
+    if [ -f /tmp/vpn_active ] || [ "$ssid" = "Hobbiton" ]; then
         current_state="up"
     else
         current_state="down"
