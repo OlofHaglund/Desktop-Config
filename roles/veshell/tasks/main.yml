@@ -29,6 +29,24 @@
     - work
     - sudo
 
+- name: Ensure ~/.config/veshell/ exists
+  ansible.builtin.file:
+    path: "{{ ansible_facts['env']['HOME' }}/.config/veshell"
+    state: directory
+    mode: '0755'
+  tags:
+    - work
+    - home
+
+- name: Copy over the setings file
+  ansible.builtin.copy:
+    src: settings.json
+    dest: "{{ ansible_facts['env']['HOME' }}/.config/veshell/settings.json"
+    mode: '0644'
+  tags:
+    - work
+    - home
+
 - name: Include VPN color changer tasks
   ansible.builtin.include_tasks: vpn-color.yml
   tags:

@@ -1,0 +1,17 @@
+{
+  "theme": {
+    "color": "0xFF003380",
+    "statusBar": "notch",
+    "focusIndicator": "border",
+    "statusBarContent": {
+      "clockFormat": "twentyFourHour"
+    }
+  },
+  "keyboard": {
+    "layout": "se"
+  },
+  "idle": {
+    "automaticPowerTimeoutSeconds": 1800,
+    "blankTimeoutSeconds": 600
+  }
+}
